@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Danny Luong-Chau, IT Director in Buffalo, NY</title>
-<meta name="description" content="IT Director at a commercial printer in Buffalo, NY. Case studies in networks, servers and recovery, plus the self-hosted tools I build.">
+<meta name="description" content="IT Director at a commercial printer in Buffalo, NY. Case studies in networking, recovery and Azure, plus the self-hosted tools I build.">
 <meta property="og:title" content="Danny Luong-Chau, IT Director in Buffalo, NY">
-<meta property="og:description" content="Case studies in networks, servers and recovery, plus the self-hosted tools I build.">
+<meta property="og:description" content="Case studies in networking, recovery and Azure, plus the self-hosted tools I build.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ichilka.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23b8321f' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v30M1 16h30'/%3E%3C/svg%3E">
@@ -35,7 +35,8 @@ nav .name { font-weight: 500; font-size: 17px; margin-right: auto; }
 
 .hero { padding: 96px 0 80px; }
 h1 { font-size: 68px; line-height: 72px; letter-spacing: -.03em; font-weight: 450; max-width: 15em; }
-.hero p { font-size: 20px; line-height: 32px; max-width: 36em; margin-top: 24px; }
+.hero p { font-size: 20px; line-height: 32px; max-width: 40em; margin-top: 24px; }
+.hero p + p { font-size: 17px; line-height: 28px; margin-top: 16px; }
 
 /* The inspection table: one press sheet with its registration marks. */
 .table { background: var(--table); padding: 48px 0; }
@@ -46,21 +47,12 @@ h1 { font-size: 68px; line-height: 72px; letter-spacing: -.03em; font-weight: 45
 .story { display: grid; grid-template-columns: 5fr 6fr; gap: 24px 64px; align-items: start; }
 .story p + p { margin-top: 16px; }
 
-.chart { margin-top: 56px; }
-.axis, .track { position: relative; margin-left: 136px; }
-.axis { height: 24px; font-size: 13px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.axis span { position: absolute; left: calc((var(--t) - 7.5) / 4 * 100%); transform: translateX(-50%); }
-.day { position: relative; border-top: 1px solid var(--line); height: 112px; }
-.day:last-child { border-bottom: 1px solid var(--line); }
-.day h4 { position: absolute; left: 0; top: 16px; font-size: 15px; line-height: 20px; }
-.day h4 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-.axis span::after { content: ""; position: absolute; left: 50%; top: 24px; width: 1px; height: 224px; background: var(--line); }
-.track { height: 100%; }
-.bar { position: absolute; top: 20px; height: 24px; left: calc((var(--from) - 7.5) / 4 * 100%); width: calc((var(--to) - var(--from)) / 4 * 100%); border: 1.5px solid var(--ink); border-radius: 2px; background: var(--sheet); }
-.bar.good { background: var(--red); border-color: var(--red); }
-.bar.good + .bar.good { border-left: 2px solid var(--sheet); }
-.day p { position: absolute; top: 52px; left: calc((var(--from) - 7.5) / 4 * 100%); font-size: 13px; line-height: 20px; color: var(--soft); white-space: nowrap; background: var(--sheet); padding-right: 8px; }
-.day p b { display: block; color: var(--ink); font-weight: 500; }
+.stages { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.stages li { border-top: 2px solid var(--ink); padding-top: 16px; }
+.stages li:last-child { border-color: var(--red); }
+.stages h3 { font-size: 20px; line-height: 28px; }
+.stages dl { margin-top: 16px; font-size: 15px; line-height: 24px; }
+.stages dt { color: var(--muted); } .stages dd { margin: 0; } .stages dd + dt { margin-top: 12px; }
 
 section { padding-top: 112px; }
 .pair { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; padding-top: 80px; }
@@ -98,9 +90,7 @@ footer a:hover { color: #fff; } footer :focus-visible { outline-color: #f6f3ec; 
   .table { padding: 20px 0; } .table .wrap { padding: 0 8px; } .sheet { padding: 48px 20px; }
   .story, .pair, .about, .projects, .lead div, .rows li { grid-template-columns: minmax(0, 1fr); }
   .pair { gap: 56px; padding-top: 56px; } .projects { gap: 40px; }
-  /* On a phone the chart becomes a plain list of times. */
-  .axis, .bar { display: none; } .track { margin: 0; height: auto; }
-  .day { height: auto; padding: 16px 0; } .day h4, .day p { position: static; } .day p { white-space: normal; margin-top: 12px; }
+  .stages { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a { transition: none; } }
 </style>
@@ -110,7 +100,8 @@ footer a:hover { color: #fff; } footer :focus-visible { outline-color: #f6f3ec; 
   <nav aria-label="Main"><a class="name" href="#top">Danny Luong-Chau</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
   <header class="hero" id="top">
     <h1>I run the technology behind a commercial printer</h1>
-    <p>I'm the IT Director at Zenger Group in Buffalo, NY. That covers servers, network, phones, cameras, door badges and backups, plus the software that drives the presses. At night I build my own tools.</p>
+    <p>I'm the IT Director at Zenger Group in Buffalo, NY. I own the whole stack: networks and firewalls, Windows servers and Active Directory, Azure and Microsoft 365, backups, security, and the prepress systems that feed the presses. I plan the change, do the work myself, and leave a runbook behind.</p>
+    <p>CCNA, Security+ and AWS Cloud Practitioner. Off the clock I build self-hosted software, including an AI dashboard with its own memory.</p>
   </header>
 </div>
 
@@ -121,23 +112,17 @@ footer a:hover { color: #fff; } footer :focus-visible { outline-color: #f6f3ec; 
   <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg>
   <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg>
   <div class="story">
-    <h2>The third try took about an hour</h2>
+    <h2>A new firewall for a plant that can't go dark</h2>
     <div>
-      <p>I replaced the firewall at our main plant. The first two tries, on one September morning, ended with the old one back in place.</p>
-      <p>The logs pointed to a network loop: a retired link was still connected, and traffic was circling through it. I fixed that, tested what I could in advance, and wrote the steps down. In October I moved over in three stages and checked each one before starting the next. The old firewall stayed powered on for a week as a way back.</p>
+      <p>I replaced the main plant's firewall: routing, NAT, segmented networks, VPN and every service our clients reach from outside. The first attempt hit a layer 2 loop and the second left some services down, so I rolled both back. The logs pointed to one VLAN reaching the core switch over two links at once.</p>
+      <p>I rebuilt the plan so that one link moved at a time, with tests that had to pass before the next and a five-minute way back from any stage. The final move took about an hour.</p>
     </div>
   </div>
-  <div class="chart" role="group" aria-label="Timeline of the three tries, by time of day">
-    <div class="axis" aria-hidden="true"><span style="--t:8">8:00</span><span style="--t:9">9:00</span><span style="--t:10">10:00</span><span style="--t:11">11:00</span></div>
-    <div class="day"><h4>September 26<small>Rolled back twice</small></h4><div class="track">
-      <i class="bar" style="--from:7.6;--to:8.25"></i><p style="--from:7.6"><b>First try, 7:36</b>Network loop</p>
-      <i class="bar" style="--from:9.62;--to:9.95"></i><p style="--from:9.62"><b>Second try, 9:37</b>Stable, but some services failed</p>
-    </div></div>
-    <div class="day"><h4>October 17<small>Moved for good</small></h4><div class="track">
-      <i class="bar good" style="--from:10.2;--to:10.667"></i><i class="bar good" style="--from:10.667;--to:11.167"></i><i class="bar good" style="--from:11.167;--to:11.3"></i>
-      <p style="--from:10.2"><b>Three stages, from 10:12</b>Public services, main office, last network</p>
-    </div></div>
-  </div>
+  <ol class="stages">
+    <li><h3>1. Public services</h3><dl><dt>Moved</dt><dd>Internet line, public addresses and the DMZ</dd><dt>Tested before going on</dt><dd>File transfer and the business system, from outside the building</dd></dl></li>
+    <li><h3>2. Main office</h3><dl><dt>Moved</dt><dd>The core switch link, with about 120 devices behind it</dd><dt>Tested before going on</dt><dd>Calls, printing, remote desktop, VPN, backups and packet loss</dd></dl></li>
+    <li><h3>3. Second location</h3><dl><dt>Moved</dt><dd>The last network, which retired the old firewall</dd><dt>Way back</dt><dd>Old firewall kept powered for a week, ready to reconnect</dd></dl></li>
+  </ol>
 </article></div></div>
 
 <div class="wrap">
@@ -145,58 +130,69 @@ footer a:hover { color: #fff; } footer :focus-visible { outline-color: #f6f3ec; 
     <article>
       <h3>A pressroom back in two days after both disks died</h3>
       <p class="figure">2 days</p><p>from the first error to a running press</p>
-      <p>The server that feeds a press lost both halves of a mirrored pair of disks at once. I replaced the drives, rebuilt the array and restored the data.</p>
-      <p>The restore said it had finished, but almost every file was empty. Testing one file two ways showed the backup was good and the restore software on that server was not. I brought the files back by another route, one service at a time, until the press could print.</p>
+      <p>A press server lost both drives of a RAID 1 mirror, and with them its configuration, job data and shares. I traced a vague "cannot communicate" error through services, event logs and the registry to a volume that no longer existed, then replaced the drives and rebuilt the array.</p>
+      <p>The restore reported success, but 311,757 of 311,937 files came back empty. Restoring one file to two machines proved the backup was good and the restore client on that server was broken. I went around it, restored what the press needed one service at a time, recreated the shares, and it was printing the next day.</p>
     </article>
     <article>
-      <h3>A failing switch replaced before it quit</h3>
-      <p class="figure">13 of 13</p><p>live connections moved in one visit</p>
-      <p>Two fans had stopped and it had started rebooting itself. I read what was on every live port, mapped each one to the new switch, and set that up in advance.</p>
-      <p>The map missed a few devices that happened to be switched off. The lesson was to label every cable, not only trust the lights.</p>
+      <h3>A client's web app, live in Azure in a day</h3>
+      <p class="figure">5000 &rarr; 8080</p><p>the port mismatch that kept it from starting</p>
+      <p>Our data team built a .NET app for a client. I set up the hosting: App Service on Linux, custom domain, managed certificate, HTTPS only and monitoring.</p>
+      <p>The container kept timing out. The logs showed the app listening on one port while Azure only routes to another, so I patched the build to get it live and gave the developers the source fix. Then I fixed split DNS so the office could reach it too.</p>
     </article>
   </div>
 
   <h3 class="sub">Also at work</h3>
   <ul class="rows">
-    <li><h3>A client's web app, hosted in Azure</h3><p>Our data team built a cost calculator. I gave it a home with its own domain, HTTPS and monitoring, and worked out why it wouldn't start there.</p></li>
-    <li><h3>Online storefronts for clients</h3><p>Cards people personalise themselves, matching kits, and promo items with stock counted by size.</p></li>
-    <li><h3>74 written procedures</h3><p>From a new hire's first login to rebuilding a server's disks, so a fix doesn't depend on who is in the building.</p></li>
-    <li><h3>The company's first security training</h3><p>Short lessons and phishing tests, then follow-up where the results said it was needed.</p></li>
-    <li><h3>Printing plates moving again</h3><p>Prepress couldn't send a job to the platemaker. I restarted the workflow servers in the right order, then wrote that order down.</p></li>
-    <li><h3>AI agents for the paperwork</h3><p>One searches our IT notes before a job starts and another files what changed. Scripts check their work, and nothing live changes without my yes.</p></li>
+    <li><h3>Server crashes traced to a Windows driver</h3><p>Read the memory dumps in WinDbg and found a null pointer in Microsoft's own file-sharing code, not our software. Then logged every session by the minute until the crashes lined up with a few PCs holding about 1,000 files open each.</p></li>
+    <li><h3>A failing 48-port switch replaced in one visit</h3><p>Mapped every live port from link, neighbor and power data, built the VLANs on the new switch in advance, and brought all 13 live connections back up.</p></li>
+    <li><h3>Security awareness from scratch</h3><p>Built the company's first training and phishing simulation program, and used the results to aim follow-up training where it was needed.</p></li>
+    <li><h3>74 runbooks</h3><p>Onboarding, firewall cutovers, RAID rebuilds, crash dumps and more, written as steps anyone on the team can follow, so a fix doesn't depend on who is in the building.</p></li>
+    <li><h3>An AI agent team for IT operations</h3><p>An orchestrator and five specialists search our documentation before a job and file what changed after it. The hard rules are scripts, so an agent can't skip them.</p></li>
+    <li><h3>Online storefronts for clients</h3><p>Web-to-print stores with personalized cards, kits, stock by size and order exports.</p></li>
   </ul>
 
   <section id="projects">
     <h2>Projects</h2>
     <article class="lead">
       <a href="https://github.com/Ichilka/ZER0" aria-label="ZER0 on GitHub"><img src="zer0.webp" width="1440" height="900" alt="ZER0 dashboard with sample notes drawn as a graph and a chat box below"></a>
-      <div><h3>ZER0</h3><div style="display:block;margin:0"><p>A self-hosted AI dashboard. Chat or talk to it, and what it learns is saved as plain notes you own, drawn here as a graph.</p><p><a href="https://github.com/Ichilka/ZER0">ZER0 on GitHub</a></p></div></div>
+      <div><h3>ZER0</h3><div style="display:block;margin:0"><p>A self-hosted AI dashboard with a memory you own. You chat or talk to it, and it files what it learns as plain Markdown notes, drawn here as a graph.</p><p>Python and FastAPI behind a React front end. Speech runs on your own server. Actions pass through a permission gate written in code, so no model can talk its way around it, and notes marked local only are held back before anything is sent. It installs on Debian or Proxmox with one command.</p><p><a href="https://github.com/Ichilka/ZER0">ZER0 on GitHub</a></p></div></div>
     </article>
     <article class="lead vault" style="margin-top:64px">
-      <div style="margin:0"><h3>Ichilka Vault</h3><div style="display:block;margin:0"><p>An empty Obsidian vault that Claude sets up around you and keeps in order. The hard rules are scripts, because an AI can skip a line of instructions.</p><p><a href="https://github.com/Ichilka/ichilka-vault">Ichilka Vault on GitHub</a></p></div></div>
+      <div style="margin:0"><h3>Ichilka Vault</h3><div style="display:block;margin:0"><p>An Obsidian vault that Claude sets up around you and maintains. It searches before it acts, files its own work, flags notes that contradict each other, and writes new skills for tasks you repeat.</p><p>The rules that matter are Python scripts and hooks, because an instruction in a text file is only a suggestion to an AI.</p><p><a href="https://github.com/Ichilka/ichilka-vault">Ichilka Vault on GitHub</a></p></div></div>
     </article>
     <div class="projects">
-      <article><img src="data-dashboard.webp" width="800" height="500" loading="lazy" alt="Bar chart of how often each lottery number was drawn"><h3><a href="https://github.com/Ichilka/Dynamic-Data-Dashboard">Dynamic Data Dashboard</a></h3><p>Opens a CSV, works out what each column holds and picks a chart that suits it.</p></article>
-      <article><img src="book-tracker.webp" width="800" height="500" loading="lazy" alt="Shelves of cloth-bound books"><h3><a href="https://github.com/Ichilka/Book_Tracker">Book Tracker</a></h3><p>Three shelves for the books you're reading, want to read and have finished.</p></article>
-      <article><img src="counter.webp" width="800" height="500" loading="lazy" alt="Counter window showing 128 and a stopwatch"><h3><a href="https://github.com/Ichilka/Counter_App">Counter App</a></h3><p>A tally counter and stopwatch that stays on top of other windows.</p></article>
-      <article><img src="feedback.webp" width="800" height="500" loading="lazy" alt="Report titled Ratings are lowest for quality and highest for design and features"><h3><a href="https://github.com/Ichilka/Customer-Feedback-Analysis">Customer Feedback Analysis</a></h3><p>Turns customer comments into a one-page report, using word lists you can read and change.</p></article>
+      <article><img src="data-dashboard.webp" width="800" height="500" loading="lazy" alt="Bar chart of how often each lottery number was drawn"><h3><a href="https://github.com/Ichilka/Dynamic-Data-Dashboard">Dynamic Data Dashboard</a></h3><p>Opens any CSV, detects dates, categories, numbers and IDs, and picks a chart that fits. Built with Dash, pandas and Plotly.</p></article>
+      <article><img src="book-tracker.webp" width="800" height="500" loading="lazy" alt="Shelves of cloth-bound books"><h3><a href="https://github.com/Ichilka/Book_Tracker">Book Tracker</a></h3><p>A Flask and SQLite app that shelves what you're reading, want to read and have finished.</p></article>
+      <article><img src="counter.webp" width="800" height="500" loading="lazy" alt="Counter window showing 128 and a stopwatch"><h3><a href="https://github.com/Ichilka/Counter_App">Counter App</a></h3><p>A desktop tally counter and stopwatch in Tkinter, driven from the keyboard.</p></article>
+      <article><img src="feedback.webp" width="800" height="500" loading="lazy" alt="Report titled Ratings are lowest for quality and highest for design and features"><h3><a href="https://github.com/Ichilka/Customer-Feedback-Analysis">Customer Feedback Analysis</a></h3><p>Scores comments by theme and tone and writes a standalone report, in plain Python with no dependencies.</p></article>
     </div>
   </section>
 
   <section class="about">
     <h2>The home lab</h2>
     <div>
-      <p>Ideas get broken here before they go near a press. It is one Proxmox server and a network split by purpose, with most of my own apps kept off the public internet. It backs up every night, checks its own health every six hours and updates on Sundays.</p>
-      <p style="margin-top:16px">It runs a shared budget dashboard that can read bank data but not move money, a film night app tied into Discord, an item guide for Deadlock, our smart home, and a Minecraft world for friends.</p>
-      <p style="margin-top:16px">I use Proxmox, UniFi, Docker, Tailscale, Home Assistant, Python, PowerShell and Microsoft 365.</p>
+      <p>New ideas get broken here before they go near a press. A Proxmox server runs my services on a network segmented with VLANs, reached over Tailscale, with most apps kept off the public internet. It backs up every night, checks its own health every six hours and patches itself on Sundays.</p>
+      <p style="margin-top:16px">On it: ZER0, a budget dashboard with read-only access to bank data, a film night app tied into Discord, an item guide for Deadlock, Home Assistant and a Minecraft server for friends.</p>
     </div>
+  </section>
+
+  <section class="about">
+    <h2>What I work with</h2>
+    <ul class="rows">
+      <li><h3>Networks</h3><p>Routing and switching, VLANs, firewalls and NAT, VPN, DNS and DHCP, UniFi</p></li>
+      <li><h3>Systems</h3><p>Windows Server, Active Directory, Group Policy, Hyper-V, Proxmox, Linux, Docker</p></li>
+      <li><h3>Cloud</h3><p>Azure App Service, Microsoft 365, Entra ID, AWS</p></li>
+      <li><h3>Security and recovery</h3><p>Endpoint protection, email security, phishing simulation, backups, RAID, incident reviews</p></li>
+      <li><h3>Code</h3><p>Python, PowerShell, FastAPI, Flask, React, TypeScript, Claude agents and MCP</p></li>
+      <li><h3>Print production</h3><p>Prepress workflow, platemaking, digital press controllers, web-to-print storefronts</p></li>
+    </ul>
   </section>
 
   <section class="about">
     <h2>Experience</h2>
     <ul class="rows">
-      <li><h3>IT Director, Zenger Group</h3><p>Joined as IT Coordinator and moved up to run IT for the company.</p></li>
-      <li><h3>Energy Team Lead, Tesla</h3><p>Led a technical team: coaching, scheduling and quality.</p></li>
+      <li><h3>IT Director, Zenger Group</h3><p>Own IT strategy and operations: infrastructure, security, cloud, budget, vendors and the production floor. Joined as IT Coordinator and was promoted within six months.</p></li>
+      <li><h3>Energy Team Lead, Tesla</h3><p>Led a technical team in Tesla's energy division, responsible for coaching, scheduling, quality and operational targets.</p></li>
       <li><h3>Earlier IT roles</h3><p>Help desk, systems and networking in insurance, restaurants, small business and manufacturing.</p></li>
       <li><h3>Certifications</h3><p>Cisco CCNA, AWS Cloud Practitioner, and CompTIA Security+, Network+, A+ and AI Agent Essentials.</p></li>
     </ul>
