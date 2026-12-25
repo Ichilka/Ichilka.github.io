@@ -4,131 +4,206 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Danny Luong-Chau, IT Director in Buffalo, NY</title>
-<meta name="description" content="IT Director at a Buffalo printing company. I run networks, servers and security, and build self-hosted AI tools.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='20' height='20' fill='%2300a5e3'/%3E%3Crect x='12' y='6' width='20' height='20' fill='%23e6007e'/%3E%3Crect x='6' y='14' width='18' height='18' fill='%23ffd500'/%3E%3C/svg%3E">
+<meta name="description" content="IT Director at a commercial printer in Buffalo, NY. Case studies in networks, servers and recovery, plus the self-hosted tools I build.">
+<meta property="og:title" content="Danny Luong-Chau, IT Director in Buffalo, NY">
+<meta property="og:description" content="Case studies in networks, servers and recovery, plus the self-hosted tools I build.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ichilka.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23b8321f' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v30M1 16h30'/%3E%3C/svg%3E">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--c:#00a5e3;--m:#e6007e;--y:#ffd500;--n:#14284b;--text:#3b4a63;--roller:clamp(9px,2.1vw,30px);--step:clamp(15px,3.5vw,50px);--ease:2.6s cubic-bezier(.2,.7,.2,1) both}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font:400 1.125rem/1.6 Archivo,system-ui,sans-serif;color:var(--text);background:#fff}
-h1,h2,h3{color:var(--n);line-height:1.02;letter-spacing:-.02em;font-weight:800;font-stretch:112%;text-wrap:balance}
-a{color:var(--n);font-weight:650;text-decoration-color:var(--m);text-decoration-thickness:3px;text-underline-offset:5px}
-a:hover{color:var(--m)}
-:focus-visible{outline:3px solid var(--m);outline-offset:4px}
-.wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,5vw,48px)}
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  --table: #e9e7e1; --sheet: #fcfbf8; --ink: #1a1917; --soft: #514e48; --muted: #6e6a62;
+  --line: rgba(26, 25, 23, .14); --red: #b8321f; --ease: 160ms cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--sheet); color: var(--soft); font: 400 17px/28px Archivo, system-ui, sans-serif; }
+.wrap { max-width: 1184px; margin: 0 auto; padding: 0 32px; }
+h1, h2, h3, h4 { color: var(--ink); font-weight: 500; text-wrap: balance; }
+h2 { font-size: 40px; line-height: 44px; letter-spacing: -.02em; }
+h3 { font-size: 24px; line-height: 32px; }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color var(--ease), text-decoration-color var(--ease); }
+a:hover { color: var(--red); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 2px; }
+img { display: block; width: 100%; height: auto; }
 
-/* The press: each ink only shows on paper that has passed its own roller. */
-.press{position:relative;height:min(82vh,720px);min-height:540px;background:var(--n);overflow:hidden;isolation:isolate}
-.pass{position:absolute;inset:34px 0;clip-path:inset(0 0 0 calc(var(--k)*var(--step) + var(--roller)))}
-.ink{mix-blend-mode:multiply}
-.move{position:absolute;inset:0 clamp(12px,3vw,44px) 0 0;animation:feed var(--ease)}
-.paper{background:#fff;left:-100vw}
-.plate{position:absolute;font-weight:800;font-stretch:115%;font-size:min(30vw,52vh,440px);line-height:.73;right:var(--r);bottom:.05em;color:var(--ink);user-select:none}
-.patch{position:absolute;left:0;top:calc(16px + var(--k)*23%);width:calc(var(--step)*4.35);height:18%;background:var(--ink)}
-.roller{position:absolute;top:12px;bottom:12px;left:calc(var(--k)*var(--step) + var(--roller)*.5);width:var(--roller);border-radius:5px;background:var(--ink);overflow:hidden}
-.roller::before{content:"";position:absolute;inset:-900px 0 0;background:repeating-linear-gradient(#fff5 0 3px,transparent 3px 46px);animation:turn var(--ease)}
-.roller::after{content:"";position:absolute;inset:0 62% 0 20%;background:#fff6}
-.copy{position:absolute;left:calc(var(--step)*4.9);top:clamp(28px,7vh,64px);right:20px}
-h1{font-size:clamp(2.5rem,7.4vw,6.8rem);line-height:.92}
-.copy p{font-size:clamp(1.1rem,1.9vw,1.5rem);line-height:1.4;color:var(--n);max-width:15em;margin-top:1.1em;font-weight:500}
-@keyframes feed{from{transform:translateX(-100vw)}}
-@keyframes turn{from{transform:translateY(-300px)}}
+nav { display: flex; align-items: center; gap: 32px; padding: 24px 0; font-size: 15px; line-height: 20px; }
+nav a { text-decoration: none; }
+nav .name { font-weight: 500; font-size: 17px; margin-right: auto; }
 
-section{padding:clamp(72px,11vw,136px) 0 0}
-h2{font-size:clamp(2.1rem,5vw,3.9rem)}
-.lead{font-size:1.3rem;line-height:1.5;max-width:36em;margin-top:20px}
-.work{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:60px 36px}
-.work svg{display:block;width:100%;height:auto;background:#eef2f7;isolation:isolate;margin-bottom:20px}
-.work svg>*{mix-blend-mode:multiply}.work svg>.n{mix-blend-mode:normal}
-.work h3{font-size:1.4rem;line-height:1.14;margin-bottom:10px}
-.work p{font-size:1.04rem;line-height:1.55}
-.home{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 36px;margin-top:84px}
-.home div{border-top:2px solid var(--n);padding-top:14px}
-.home dt{color:var(--n);font-weight:750;font-size:1.2rem}
-.show{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,7vw,92px);align-items:center;margin-top:72px}
-.show h3{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:16px}
-.show p+p{margin-top:18px}
-.frame{position:relative;isolation:isolate;padding:30px}
-.frame i{position:absolute;mix-blend-mode:multiply;z-index:-1}
-.frame img,.frame pre{display:block;width:100%;height:auto;border-radius:4px}
-pre{background:var(--n);color:#fff;font:500 clamp(.95rem,1.7vw,1.2rem)/1.75 Archivo,sans-serif;padding:clamp(22px,4vw,44px);white-space:pre-wrap}
-pre b{color:var(--y);display:inline-block;width:5.6em}
-.flip .frame{order:-1}.flip{grid-template-columns:7fr 5fr}
-.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;list-style:none;padding:0;margin-top:44px}
-.swatches li{border:1px solid #c9d1dc;border-radius:5px;overflow:hidden;color:var(--n);font-weight:650;font-size:.92rem;line-height:1.3;padding:0 10px 12px}
-.swatches svg{display:block;width:calc(100% + 20px);height:112px;padding:30px;margin:0 -10px 12px;background:var(--ink)}
-footer{background:var(--n);color:#fff;margin-top:clamp(80px,12vw,150px);padding:clamp(56px,8vw,96px) 0}
-footer h2{color:#fff}footer p{margin-top:26px;font-size:1.3rem}footer a{color:#fff;margin-right:28px}footer a:hover{color:var(--y)}
-footer :focus-visible{outline-color:var(--y)}
-@media(max-width:1000px){.work,.home{grid-template-columns:1fr 1fr}.swatches{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:780px){.show,.flip{grid-template-columns:1fr}.flip .frame{order:0}.frame{padding:20px 14px}.swatches{grid-template-columns:1fr 1fr}.work{gap:48px}.press{min-height:600px}.plate{font-size:45vw}.copy p{max-width:none}}
-@media(max-width:560px){.work,.home{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.move,.roller::before{animation:none}html{scroll-behavior:auto}}
+.hero { padding: 96px 0 80px; }
+h1 { font-size: 68px; line-height: 72px; letter-spacing: -.03em; font-weight: 450; max-width: 15em; }
+.hero p { font-size: 20px; line-height: 32px; max-width: 36em; margin-top: 24px; }
+
+/* The inspection table: one press sheet with its registration marks. */
+.table { background: var(--table); padding: 48px 0; }
+.sheet { position: relative; background: var(--sheet); padding: 64px; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 8px 24px rgba(0, 0, 0, .06); }
+.mark { position: absolute; width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1; }
+.mark:nth-of-type(1) { left: 16px; top: 16px; } .mark:nth-of-type(2) { right: 16px; top: 16px; }
+.mark:nth-of-type(3) { left: 16px; bottom: 16px; } .mark:nth-of-type(4) { right: 16px; bottom: 16px; }
+.story { display: grid; grid-template-columns: 5fr 6fr; gap: 24px 64px; align-items: start; }
+.story p + p { margin-top: 16px; }
+
+.chart { margin-top: 56px; }
+.axis, .track { position: relative; margin-left: 136px; }
+.axis { height: 24px; font-size: 13px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; left: calc((var(--t) - 7.5) / 4 * 100%); transform: translateX(-50%); }
+.day { position: relative; border-top: 1px solid var(--line); height: 112px; }
+.day:last-child { border-bottom: 1px solid var(--line); }
+.day h4 { position: absolute; left: 0; top: 16px; font-size: 15px; line-height: 20px; }
+.day h4 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.axis span::after { content: ""; position: absolute; left: 50%; top: 24px; width: 1px; height: 224px; background: var(--line); }
+.track { height: 100%; }
+.bar { position: absolute; top: 20px; height: 24px; left: calc((var(--from) - 7.5) / 4 * 100%); width: calc((var(--to) - var(--from)) / 4 * 100%); border: 1.5px solid var(--ink); border-radius: 2px; background: var(--sheet); }
+.bar.good { background: var(--red); border-color: var(--red); }
+.bar.good + .bar.good { border-left: 2px solid var(--sheet); }
+.day p { position: absolute; top: 52px; left: calc((var(--from) - 7.5) / 4 * 100%); font-size: 13px; line-height: 20px; color: var(--soft); white-space: nowrap; background: var(--sheet); padding-right: 8px; }
+.day p b { display: block; color: var(--ink); font-weight: 500; }
+
+section { padding-top: 112px; }
+.pair { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; padding-top: 80px; }
+.pair h3 { font-size: 28px; line-height: 36px; margin-bottom: 24px; }
+.pair p + p { margin-top: 16px; }
+.figure { color: var(--ink); font-size: 56px; line-height: 56px; letter-spacing: -.03em; font-weight: 400; font-variant-numeric: tabular-nums; }
+.figure + p { color: var(--muted); font-size: 15px; line-height: 24px; margin: 4px 0 24px; }
+
+.rows { list-style: none; padding: 0; margin-top: 32px; }
+.rows li { display: grid; grid-template-columns: 5fr 7fr; gap: 4px 48px; padding: 20px 0; border-top: 1px solid var(--line); }
+.rows li:last-child { border-bottom: 1px solid var(--line); }
+.rows h3 { font-size: 17px; line-height: 28px; }
+.sub { font-size: 20px; line-height: 28px; margin-top: 80px; }
+
+.lead { margin-top: 40px; }
+.lead img { border-radius: 8px; }
+.lead div { display: grid; grid-template-columns: 5fr 7fr; gap: 8px 48px; margin-top: 24px; }
+.lead p + p, .vault p + p { margin-top: 8px; }
+.projects { display: grid; grid-template-columns: 7fr 5fr; gap: 56px 48px; margin-top: 80px; }
+.projects article:nth-child(4n + 2), .projects article:nth-child(4n + 3) { align-self: end; }
+.projects img { aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; }
+.projects h3 { font-size: 20px; line-height: 28px; }
+
+.about { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
+.about .rows { margin-top: 0; } .about .rows li { grid-template-columns: 1fr; }
+footer { background: var(--ink); color: #c9c5bc; margin-top: 128px; padding: 80px 0; }
+footer h2, footer a { color: #f6f3ec; } footer a { text-decoration-color: rgba(246, 243, 236, .4); margin-right: 24px; }
+footer a:hover { color: #fff; } footer :focus-visible { outline-color: #f6f3ec; } footer p { margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  h1 { font-size: 40px; line-height: 44px; letter-spacing: -.02em; } h2 { font-size: 32px; line-height: 36px; }
+  .hero { padding: 56px 0; } .hero p { font-size: 18px; line-height: 28px; }
+  nav { gap: 16px; font-size: 14px; } nav .name { font-size: 16px; white-space: nowrap; } .about { gap: 24px; } section { padding-top: 80px; }
+  .table { padding: 20px 0; } .table .wrap { padding: 0 8px; } .sheet { padding: 48px 20px; }
+  .story, .pair, .about, .projects, .lead div, .rows li { grid-template-columns: minmax(0, 1fr); }
+  .pair { gap: 56px; padding-top: 56px; } .projects { gap: 40px; }
+  /* On a phone the chart becomes a plain list of times. */
+  .axis, .bar { display: none; } .track { margin: 0; height: auto; }
+  .day { height: auto; padding: 16px 0; } .day h4, .day p { position: static; } .day p { white-space: normal; margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a { transition: none; } }
 </style>
 </head>
 <body>
-<header class="press">
-  <div class="pass" style="--k:-1"><div class="move paper"></div></div>
-  <div class="pass ink" style="--k:0;--ink:var(--c)" aria-hidden="true"><div class="move"><div class="patch"></div><span class="plate" style="--r:.96em">D</span></div></div>
-  <div class="pass ink" style="--k:1;--ink:var(--m)" aria-hidden="true"><div class="move"><div class="patch"></div><span class="plate" style="--r:.55em">L</span></div></div>
-  <div class="pass ink" style="--k:2;--ink:var(--y)" aria-hidden="true"><div class="move"><div class="patch"></div><span class="plate" style="--r:.05em">C</span></div></div>
-  <div class="pass ink" style="--k:3;--ink:var(--n)"><div class="move"><div class="patch"></div>
-    <div class="copy"><h1>Danny<br>Luong-Chau</h1><p>IT Director in Buffalo, NY. I keep a printing company running by day and build my own tools at night.</p></div></div></div>
-  <div aria-hidden="true"><div class="roller" style="--k:0;--ink:var(--c)"></div><div class="roller" style="--k:1;--ink:var(--m)"></div><div class="roller" style="--k:2;--ink:var(--y)"></div><div class="roller" style="--k:3;--ink:#0a1630"></div></div>
-</header>
+<div class="wrap">
+  <nav aria-label="Main"><a class="name" href="#top">Danny Luong-Chau</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <header class="hero" id="top">
+    <h1>I run the technology behind a commercial printer</h1>
+    <p>I'm the IT Director at Zenger Group in Buffalo, NY. That covers servers, network, phones, cameras, door badges and backups, plus the software that drives the presses. At night I build my own tools.</p>
+  </header>
+</div>
 
-<main class="wrap">
-<section>
-  <h2>At work</h2>
-  <p class="lead">I'm the IT Director at Zenger Group, a commercial printer. That covers the servers, network, phones, cameras, door badges and backups, plus the software that drives the presses.</p>
-  <ul class="work">
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="50" y="50" width="120" height="170" fill="none" stroke="#14284b" stroke-width="5" stroke-dasharray="12 9"/><rect x="300" y="30" width="140" height="210" fill="#00a5e3" /><path d="M110 80H370" fill="none" stroke="#e6007e" stroke-width="16" /><circle cx="110" cy="80" r="15" fill="#14284b" /><circle cx="370" cy="80" r="15" fill="#14284b" /><path d="M110 135H370" fill="none" stroke="#ffd500" stroke-width="16" /><circle cx="110" cy="135" r="15" fill="#14284b" /><circle cx="370" cy="135" r="15" fill="#14284b" /><path d="M110 190H370" fill="none" stroke="#e6007e" stroke-width="16" /><circle cx="110" cy="190" r="15" fill="#14284b" /><circle cx="370" cy="190" r="15" fill="#14284b" /></svg><h3>Swapped the main plant's firewall in one morning</h3><p>The first two tries were rolled back. I traced the fault to a network loop, wrote the steps down, then moved over in three stages with the old one still powered on as a way back.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><circle cx="180" cy="135" r="98" fill="#00a5e3" /><circle cx="300" cy="135" r="98" fill="#e6007e" /><circle cx="180" cy="135" r="30" fill="#fff" class="n"/><circle cx="300" cy="135" r="30" fill="#fff" class="n"/><circle cx="180" cy="135" r="9" fill="#14284b" /><circle cx="300" cy="135" r="9" fill="#14284b" /><rect x="380" y="170" width="70" height="70" fill="#ffd500" /></svg><h3>Got a pressroom printing again after two disks died</h3><p>Both halves of a mirrored pair failed at once. I rebuilt the array, restored the print workflow piece by piece, and the press was running two days later.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="30" y="120" width="150" height="120" fill="#ffd500" /><rect x="90" y="36" width="300" height="190" fill="#14284b" /><rect x="90" y="36" width="300" height="34" fill="#00a5e3" class="n"/><circle cx="112" cy="53" r="6" fill="#fff" class="n"/><circle cx="134" cy="53" r="6" fill="#fff" class="n"/><circle cx="156" cy="53" r="6" fill="#fff" class="n"/><rect x="116" y="90" width="54" height="30" fill="#fff" class="n"/><rect x="116" y="132" width="54" height="30" fill="#fff" class="n"/><rect x="116" y="174" width="54" height="30" fill="#fff" class="n"/><rect x="182" y="90" width="54" height="30" fill="#fff" class="n"/><rect x="182" y="132" width="54" height="30" fill="#fff" class="n"/><rect x="182" y="174" width="54" height="30" fill="#fff" class="n"/><rect x="248" y="90" width="54" height="30" fill="#fff" class="n"/><rect x="248" y="132" width="54" height="30" fill="#fff" class="n"/><rect x="248" y="174" width="54" height="30" fill="#fff" class="n"/><rect x="314" y="90" width="54" height="30" fill="#fff" class="n"/><rect x="314" y="132" width="54" height="30" fill="#fff" class="n"/><rect x="314" y="174" width="54" height="30" fill="#e6007e" class="n"/></svg><h3>Put a client's web app in the cloud</h3><p>Our data team built a cost calculator. I host it in Azure with its own domain, HTTPS and monitoring, and worked out why it wouldn't start there.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="70" y="40" width="210" height="130" fill="#00a5e3" /><rect x="110" y="80" width="210" height="130" fill="#ffd500" /><rect x="134" y="104" width="90" height="12" fill="#14284b" /><rect x="134" y="128" width="130" height="12" fill="#14284b" /><rect x="134" y="152" width="60" height="12" fill="#14284b" /><rect x="346" y="36" width="70" height="42" fill="#14284b" /><g class="n"><text x="381" y="65" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" style="font-stretch:112%">S</text></g><rect x="346" y="88" width="70" height="42" fill="#14284b" /><g class="n"><text x="381" y="117" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" style="font-stretch:112%">M</text></g><rect x="346" y="140" width="70" height="42" fill="#e6007e" /><g class="n"><text x="381" y="169" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" style="font-stretch:112%">L</text></g><rect x="346" y="192" width="70" height="42" fill="#14284b" /><g class="n"><text x="381" y="221" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" style="font-stretch:112%">XL</text></g></svg><h3>Build online storefronts for clients</h3><p>Cards people personalise themselves, matching kits, and promo items with stock counted by size. New products stay hidden until they're ready.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="28" y="40" width="424" height="56" fill="#14284b" /><rect x="28" y="174" width="424" height="56" fill="#14284b" /><rect x="40" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="40" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="57" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="57" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="74" y="56" width="11" height="24" fill="#ffd500" class="n"/><rect x="74" y="190" width="11" height="24" fill="#ffd500" class="n"/><rect x="91" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="91" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="108" y="56" width="11" height="24" fill="#e6007e" class="n"/><rect x="108" y="190" width="11" height="24" fill="#e6007e" class="n"/><rect x="125" y="56" width="11" height="24" fill="#ffd500" class="n"/><rect x="125" y="190" width="11" height="24" fill="#ffd500" class="n"/><rect x="142" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="142" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="159" y="56" width="11" height="24" fill="#e6007e" class="n"/><rect x="159" y="190" width="11" height="24" fill="#e6007e" class="n"/><rect x="176" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="176" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="193" y="56" width="11" height="24" fill="#00a5e3" class="n"/><rect x="193" y="190" width="11" height="24" fill="#00a5e3" class="n"/><rect x="210" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="210" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="227" y="56" width="11" height="24" fill="#ffd500" class="n"/><rect x="227" y="190" width="11" height="24" fill="#ffd500" class="n"/><rect x="244" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="244" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="261" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="261" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="278" y="56" width="11" height="24" fill="#ffd500" class="n"/><rect x="278" y="190" width="11" height="24" fill="#ffd500" class="n"/><rect x="295" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="295" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="312" y="56" width="11" height="24" fill="#e6007e" class="n"/><rect x="312" y="190" width="11" height="24" fill="#e6007e" class="n"/><rect x="329" y="56" width="11" height="24" fill="#ffd500" class="n"/><rect x="329" y="190" width="11" height="24" fill="#ffd500" class="n"/><rect x="346" y="56" width="11" height="24" fill="#00a5e3" class="n"/><rect x="346" y="190" width="11" height="24" fill="#00a5e3" class="n"/><rect x="363" y="56" width="11" height="24" fill="#e6007e" class="n"/><rect x="363" y="190" width="11" height="24" fill="#e6007e" class="n"/><rect x="380" y="56" width="11" height="24" fill="#ffd500" class="n"/><rect x="380" y="190" width="11" height="24" fill="#ffd500" class="n"/><rect x="397" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="397" y="190" width="11" height="24" fill="#46587a" class="n"/><rect x="414" y="56" width="11" height="24" fill="#e6007e" class="n"/><rect x="414" y="190" width="11" height="24" fill="#e6007e" class="n"/><rect x="431" y="56" width="11" height="24" fill="#46587a" class="n"/><rect x="431" y="190" width="11" height="24" fill="#46587a" class="n"/><path d="M79.5 96V174" fill="none" stroke="#ffd500" stroke-width="6" /><path d="M113.5 96V174" fill="none" stroke="#e6007e" stroke-width="6" /><path d="M130.5 96V174" fill="none" stroke="#ffd500" stroke-width="6" /><path d="M164.5 96V174" fill="none" stroke="#e6007e" stroke-width="6" /><path d="M198.5 96V174" fill="none" stroke="#00a5e3" stroke-width="6" /><path d="M232.5 96V174" fill="none" stroke="#ffd500" stroke-width="6" /><path d="M283.5 96V174" fill="none" stroke="#ffd500" stroke-width="6" /><path d="M317.5 96V174" fill="none" stroke="#e6007e" stroke-width="6" /><path d="M334.5 96V174" fill="none" stroke="#ffd500" stroke-width="6" /><path d="M351.5 96V174" fill="none" stroke="#00a5e3" stroke-width="6" /><path d="M368.5 96V174" fill="none" stroke="#e6007e" stroke-width="6" /><path d="M385.5 96V174" fill="none" stroke="#ffd500" stroke-width="6" /><path d="M419.5 96V174" fill="none" stroke="#e6007e" stroke-width="6" /></svg><h3>Replaced a failing switch before it quit</h3><p>I read what was on every live port, mapped each one to the new switch in advance, and moved all 13 in one visit.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="120" y="34" width="170" height="200" fill="#00a5e3" /><rect x="150" y="46" width="170" height="200" fill="#e6007e" transform="rotate(6 235 146)"/><rect x="180" y="30" width="180" height="212" fill="#fff" class="n"/><text x="270" y="120" font-size="84" font-weight="800" fill="#14284b" text-anchor="middle" style="font-stretch:112%">74</text><rect x="204" y="150" width="132" height="9" fill="#14284b" /><rect x="204" y="174" width="110" height="9" fill="#14284b" /><rect x="204" y="198" width="124" height="9" fill="#14284b" /></svg><h3>Wrote down how everything works</h3><p>74 procedures so far, from a new hire's first login to rebuilding a server's disks, so a fix doesn't depend on who is in the building.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="80" y="60" width="260" height="160" fill="#00a5e3" /><path d="M80 62 210 150 340 62" fill="none" stroke="#14284b" stroke-width="9" /><circle cx="350" cy="80" r="56" fill="#e6007e" /><g class="n"><text x="350" y="106" font-size="74" font-weight="800" fill="#fff" text-anchor="middle" style="font-stretch:112%">?</text></g><rect x="40" y="180" width="90" height="60" fill="#ffd500" /></svg><h3>Started the company's first security training</h3><p>Short lessons and phishing tests, then follow-up where the results said it was needed.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><rect x="50" y="50" width="150" height="150" fill="#00a5e3" /><rect x="124" y="62" width="150" height="150" fill="#e6007e" /><rect x="198" y="74" width="150" height="150" fill="#ffd500" /><rect x="272" y="86" width="150" height="150" fill="#14284b" /><path d="M400 40v60m-22-22 22 22 22-22" fill="none" stroke="#14284b" stroke-width="9" /></svg><h3>Got printing plates moving again</h3><p>Prepress couldn't send a job to the platemaker. I restarted the workflow servers in the right order, then wrote that order down.</p></li>
-<li><svg viewBox="0 0 480 270" aria-hidden="true"><path d="M240 135 110 70M240 135 110 205M240 135 376 70M240 135 376 205" fill="none" stroke="#14284b" stroke-width="6" /><circle cx="110" cy="70" r="40" fill="#00a5e3" /><circle cx="110" cy="205" r="40" fill="#ffd500" /><circle cx="376" cy="70" r="40" fill="#e6007e" /><circle cx="376" cy="205" r="40" fill="#00a5e3" /><circle cx="240" cy="135" r="58" fill="#14284b" /><path class="n" d="M214 136l19 19 34-38" fill="none" stroke="#fff" stroke-width="11"/></svg><h3>Put AI agents on the paperwork</h3><p>One searches our IT notes before a job starts and another files what changed. Scripts check their work, and nothing live changes without my yes.</p></li>
+<main>
+<div class="table" id="work"><div class="wrap"><article class="sheet">
+  <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg>
+  <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg>
+  <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg>
+  <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 0v20M0 10h20"/></svg>
+  <div class="story">
+    <h2>The third try took about an hour</h2>
+    <div>
+      <p>I replaced the firewall at our main plant. The first two tries, on one September morning, ended with the old one back in place.</p>
+      <p>The logs pointed to a network loop: a retired link was still connected, and traffic was circling through it. I fixed that, tested what I could in advance, and wrote the steps down. In October I moved over in three stages and checked each one before starting the next. The old firewall stayed powered on for a week as a way back.</p>
+    </div>
+  </div>
+  <div class="chart" role="group" aria-label="Timeline of the three tries, by time of day">
+    <div class="axis" aria-hidden="true"><span style="--t:8">8:00</span><span style="--t:9">9:00</span><span style="--t:10">10:00</span><span style="--t:11">11:00</span></div>
+    <div class="day"><h4>September 26<small>Rolled back twice</small></h4><div class="track">
+      <i class="bar" style="--from:7.6;--to:8.25"></i><p style="--from:7.6"><b>First try, 7:36</b>Network loop</p>
+      <i class="bar" style="--from:9.62;--to:9.95"></i><p style="--from:9.62"><b>Second try, 9:37</b>Stable, but some services failed</p>
+    </div></div>
+    <div class="day"><h4>October 17<small>Moved for good</small></h4><div class="track">
+      <i class="bar good" style="--from:10.2;--to:10.667"></i><i class="bar good" style="--from:10.667;--to:11.167"></i><i class="bar good" style="--from:11.167;--to:11.3"></i>
+      <p style="--from:10.2"><b>Three stages, from 10:12</b>Public services, main office, last network</p>
+    </div></div>
+  </div>
+</article></div></div>
+
+<div class="wrap">
+  <div class="pair">
+    <article>
+      <h3>A pressroom back in two days after both disks died</h3>
+      <p class="figure">2 days</p><p>from the first error to a running press</p>
+      <p>The server that feeds a press lost both halves of a mirrored pair of disks at once. I replaced the drives, rebuilt the array and restored the data.</p>
+      <p>The restore said it had finished, but almost every file was empty. Testing one file two ways showed the backup was good and the restore software on that server was not. I brought the files back by another route, one service at a time, until the press could print.</p>
+    </article>
+    <article>
+      <h3>A failing switch replaced before it quit</h3>
+      <p class="figure">13 of 13</p><p>live connections moved in one visit</p>
+      <p>Two fans had stopped and it had started rebooting itself. I read what was on every live port, mapped each one to the new switch, and set that up in advance.</p>
+      <p>The map missed a few devices that happened to be switched off. The lesson was to label every cable, not only trust the lights.</p>
+    </article>
+  </div>
+
+  <h3 class="sub">Also at work</h3>
+  <ul class="rows">
+    <li><h3>A client's web app, hosted in Azure</h3><p>Our data team built a cost calculator. I gave it a home with its own domain, HTTPS and monitoring, and worked out why it wouldn't start there.</p></li>
+    <li><h3>Online storefronts for clients</h3><p>Cards people personalise themselves, matching kits, and promo items with stock counted by size.</p></li>
+    <li><h3>74 written procedures</h3><p>From a new hire's first login to rebuilding a server's disks, so a fix doesn't depend on who is in the building.</p></li>
+    <li><h3>The company's first security training</h3><p>Short lessons and phishing tests, then follow-up where the results said it was needed.</p></li>
+    <li><h3>Printing plates moving again</h3><p>Prepress couldn't send a job to the platemaker. I restarted the workflow servers in the right order, then wrote that order down.</p></li>
+    <li><h3>AI agents for the paperwork</h3><p>One searches our IT notes before a job starts and another files what changed. Scripts check their work, and nothing live changes without my yes.</p></li>
   </ul>
-</section>
 
-<section>
-  <h2>After hours</h2>
-  <p class="lead">Two projects are public. The rest are for my own house and friends.</p>
-  <div class="show">
-    <div><h3>ZER0</h3><p>A self-hosted AI dashboard. Chat or talk to it, and what it learns is saved as plain notes you own, drawn here as a graph.</p><p><a href="https://github.com/Ichilka/ZER0">See ZER0 on GitHub</a></p></div>
-    <div class="frame"><i style="left:0;top:0;width:36%;height:42%;background:var(--c)"></i><i style="right:0;top:34%;width:22%;height:40%;background:var(--y)"></i><i style="left:14%;bottom:0;width:46%;height:30%;background:var(--m)"></i><img src="zer0.webp" width="1440" height="900" alt="ZER0 dashboard with a graph of sample notes grouped by topic and a chat box"></div>
-  </div>
-  <div class="show flip">
-    <div><h3>Ichilka Vault</h3><p>An empty Obsidian vault that Claude sets up around you and keeps in order. The hard rules are scripts, because an AI can skip a line of instructions.</p><p><a href="https://github.com/Ichilka/ichilka-vault">See Ichilka Vault on GitHub</a></p></div>
-    <div class="frame"><i style="right:0;top:0;width:40%;height:48%;background:var(--y)"></i><i style="left:0;bottom:0;width:34%;height:52%;background:var(--c)"></i><i style="right:12%;bottom:0;width:36%;height:26%;background:var(--m)"></i><pre>You: we fixed the printer, file it.
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="lead">
+      <a href="https://github.com/Ichilka/ZER0" aria-label="ZER0 on GitHub"><img src="zer0.webp" width="1440" height="900" alt="ZER0 dashboard with sample notes drawn as a graph and a chat box below"></a>
+      <div><h3>ZER0</h3><div style="display:block;margin:0"><p>A self-hosted AI dashboard. Chat or talk to it, and what it learns is saved as plain notes you own, drawn here as a graph.</p><p><a href="https://github.com/Ichilka/ZER0">ZER0 on GitHub</a></p></div></div>
+    </article>
+    <article class="lead vault" style="margin-top:64px">
+      <div style="margin:0"><h3>Ichilka Vault</h3><div style="display:block;margin:0"><p>An empty Obsidian vault that Claude sets up around you and keeps in order. The hard rules are scripts, because an AI can skip a line of instructions.</p><p><a href="https://github.com/Ichilka/ichilka-vault">Ichilka Vault on GitHub</a></p></div></div>
+    </article>
+    <div class="projects">
+      <article><img src="data-dashboard.webp" width="800" height="500" loading="lazy" alt="Bar chart of how often each lottery number was drawn"><h3><a href="https://github.com/Ichilka/Dynamic-Data-Dashboard">Dynamic Data Dashboard</a></h3><p>Opens a CSV, works out what each column holds and picks a chart that suits it.</p></article>
+      <article><img src="book-tracker.webp" width="800" height="500" loading="lazy" alt="Shelves of cloth-bound books"><h3><a href="https://github.com/Ichilka/Book_Tracker">Book Tracker</a></h3><p>Three shelves for the books you're reading, want to read and have finished.</p></article>
+      <article><img src="counter.webp" width="800" height="500" loading="lazy" alt="Counter window showing 128 and a stopwatch"><h3><a href="https://github.com/Ichilka/Counter_App">Counter App</a></h3><p>A tally counter and stopwatch that stays on top of other windows.</p></article>
+      <article><img src="feedback.webp" width="800" height="500" loading="lazy" alt="Report titled Ratings are lowest for quality and highest for design and features"><h3><a href="https://github.com/Ichilka/Customer-Feedback-Analysis">Customer Feedback Analysis</a></h3><p>Turns customer comments into a one-page report, using word lists you can read and change.</p></article>
+    </div>
+  </section>
 
-<b>new.py</b>writes the note
-<b>bump.py</b>logs the change
-<b>check.py</b>blocks bad work</pre></div>
-  </div>
-  <dl class="home">
-<div><dt>Money dashboard</dt><dd>Two people, separate sign-ins and one shared budget. It can read the bank data but not move money.</dd></div>
-<div><dt>Movie night</dt><dd>A small web app for film nights with friends, tied into Discord.</dd></div>
-<div><dt>Deadlock counters</dt><dd>Pick the enemy team and see which items answer it.</dd></div>
-<div><dt>Smart home</dt><dd>Lights and plugs on schedules, kept on their own network.</dd></div>
-<div><dt>Minecraft</dt><dd>A private world for friends that backs itself up.</dd></div>
-<div><dt>The lab itself</dt><dd>Backs up every night, checks its own health every six hours and updates on Sundays.</dd></div>
-  </dl>
-</section>
+  <section class="about">
+    <h2>The home lab</h2>
+    <div>
+      <p>Ideas get broken here before they go near a press. It is one Proxmox server and a network split by purpose, with most of my own apps kept off the public internet. It backs up every night, checks its own health every six hours and updates on Sundays.</p>
+      <p style="margin-top:16px">It runs a shared budget dashboard that can read bank data but not move money, a film night app tied into Discord, an item guide for Deadlock, our smart home, and a Minecraft world for friends.</p>
+      <p style="margin-top:16px">I use Proxmox, UniFi, Docker, Tailscale, Home Assistant, Python, PowerShell and Microsoft 365.</p>
+    </div>
+  </section>
 
-<section>
-  <h2>The home lab</h2>
-  <p class="lead">Ideas get broken here before they go near a press. One Proxmox server, a network split by purpose, and most of my own apps kept off the public internet.</p>
-  <ul class="swatches"><li style="--ink:#e57000"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M4.928 1.825c-1.09.553-1.09.64-.07 1.78 5.655 6.295 7.004 7.782 7.107 7.782.139.017 7.971-8.542 8.058-8.801.034-.07-.208-.312-.519-.536-.415-.312-.864-.433-1.712-.467-1.59-.104-2.144.242-4.115 2.455-.899 1.003-1.66 1.833-1.66 1.833-.017 0-.76-.813-1.642-1.798S8.473 2.1 8.127 1.91c-.796-.45-2.421-.484-3.2-.086zM1.297 4.367C.45 4.695 0 5.007 0 5.248c0 .121 1.331 1.678 2.94 3.459 1.625 1.78 2.939 3.268 2.939 3.302 0 .035-1.331 1.522-2.94 3.303C1.314 17.11.017 18.683.035 18.822c.086.467 1.504 1.055 2.541 1.055 1.678-.018 2.058-.312 5.603-4.202 1.78-1.954 3.233-3.614 3.233-3.666 0-.069-1.435-1.694-3.199-3.63-2.3-2.508-3.423-3.632-3.96-3.874-.812-.398-2.126-.467-2.956-.138zm18.467.12c-.502.26-1.764 1.505-3.943 3.891-1.763 1.937-3.199 3.562-3.199 3.631 0 .07 1.453 1.712 3.234 3.666 3.544 3.89 3.925 4.184 5.602 4.202 1.038 0 2.455-.588 2.542-1.055.017-.156-1.28-1.712-2.905-3.493-1.608-1.78-2.94-3.285-2.94-3.32 0-.034 1.332-1.539 2.94-3.32C22.72 6.91 24.017 5.352 24 5.214c-.087-.45-1.366-.968-2.473-1.038-.795-.034-1.21.035-1.763.312zM7.954 16.973c-2.144 2.369-3.908 4.374-3.943 4.46-.034.07.208.312.52.537.414.311.864.432 1.711.467 1.574.103 2.161-.26 4.15-2.508.864-.968 1.608-1.78 1.625-1.78s.761.812 1.643 1.798c2.023 2.248 2.559 2.576 4.132 2.49.848-.035 1.297-.156 1.712-.467.311-.225.553-.467.519-.536-.087-.26-7.92-8.819-8.058-8.801-.069 0-1.867 1.954-4.011 4.34z"/></svg>Proxmox</li><li style="--ink:#1b6fe0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M23.1627 0h-1.4882v1.4882h1.4882zm-5.2072 10.4226V7.4409l.0007.001h2.9755v2.9762h2.9756v.9433c0 1.0906-.0927 2.3827-.306 3.3973-.1194.5672-.3004 1.1308-.5127 1.672-.2175.5537-.468 1.0841-.7408 1.5595a11.6795 11.6795 0 0 1-1.2456 1.7762l-.0253.0294-.0417.0488c-.1148.1347-.2283.2679-.3531.398a11.7612 11.7612 0 0 1-.4494.4492c-1.9046 1.8343-4.3861 2.98-6.9808 3.243-.3122.032-.939.0652-1.2519.0652-.3139-.001-.9397-.0331-1.252-.0651-2.5946-.263-5.0761-1.4097-6.9806-3.243a11.75 11.75 0 0 1-.4495-.4494c-.131-.1356-.249-.2748-.3683-.4154l-.0006-.0004-.0512-.0603a11.6576 11.6576 0 0 1-1.2456-1.7762c-.2727-.4763-.5233-1.0058-.7408-1.5595-.2123-.5414-.3933-1.1048-.5128-1.6718C.1854 13.743.0927 12.452.0927 11.3616V.1864h5.9518v10.2362s0 .7847.0099 1.0415l.0022.0599v.0004c.0127.332.0247.6575.0594.9812.098.919.3014 1.7913.7203 2.5288.1213.213.2443.42.3915.616.8953 1.1939 2.2577 2.0901 3.9573 2.3398.2022.0294.6108.0552.8149.0552.204 0 .6125-.0258.8149-.0552 1.6996-.2497 3.062-1.146 3.9573-2.3398.148-.196.2701-.403.3914-.616.419-.7375.6224-1.6095.7204-2.5288.0346-.3243.047-.6503.0594-.9831l.0022-.0584c.0099-.2568.0099-1.0415.0099-1.0415zm.7427-8.19h2.2326v2.2319h2.9764v2.9764h-2.9764V4.4654h-2.2326V2.2328Z"/></svg>UniFi</li><li style="--ink:#1d8fe0"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg>Docker</li><li style="--ink:#14284b"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M24 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-9 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6-6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 24a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm18 .5a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm9-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-3 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 5.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Tailscale</li><li style="--ink:#1f9fc4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M22.939 10.627 13.061.749a1.505 1.505 0 0 0-2.121 0l-9.879 9.878C.478 11.21 0 12.363 0 13.187v9c0 .826.675 1.5 1.5 1.5h9.227l-4.063-4.062a2.034 2.034 0 0 1-.664.113c-1.13 0-2.05-.92-2.05-2.05s.92-2.05 2.05-2.05 2.05.92 2.05 2.05c0 .233-.041.456-.113.665l3.163 3.163V9.928a2.05 2.05 0 0 1-1.15-1.84c0-1.13.92-2.05 2.05-2.05s2.05.92 2.05 2.05a2.05 2.05 0 0 1-1.15 1.84v8.127l3.146-3.146A2.051 2.051 0 0 1 18 12.239c1.13 0 2.05.92 2.05 2.05s-.92 2.05-2.05 2.05c-.25 0-.488-.047-.709-.13L12.9 20.602v3.088h9.6c.825 0 1.5-.675 1.5-1.5v-9c0-.825-.477-1.977-1.061-2.561z"/></svg>Home Assistant</li><li style="--ink:#ffd500"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#14284b"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>Python</li><li style="--ink:#2f5fa8"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M23.181 2.974c.568 0 .923.463.792 1.035l-3.659 15.982c-.13.572-.697 1.035-1.265 1.035H.819c-.568 0-.923-.463-.792-1.035L3.686 4.009c.13-.572.697-1.035 1.265-1.035zm-8.375 9.346c.251-.394.227-.905-.09-1.243L9.122 5.125c-.38-.404-1.037-.407-1.466-.003-.429.402-.468 1.056-.088 1.46l4.662 4.96v.11l-7.42 5.374c-.45.327-.533.977-.187 1.453.346.476.991.597 1.44.27l8.229-5.91c.28-.196.438-.365.514-.52zm-2.796 4.399a.928.928 0 00-.934.923c0 .51.418.923.934.923h4.433a.928.928 0 00.934-.923.928.928 0 00-.934-.923z"/></svg>PowerShell</li><li style="--ink:#e6007e"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M0 0v11.408h11.408V0zm12.594 0v11.408H24V0zM0 12.594V24h11.408V12.594zm12.594 0V24H24V12.594z"/></svg>Microsoft 365</li></ul>
-  <p style="margin-top:36px">Certified in Cisco CCNA, CompTIA Security+, Network+ and A+, and AWS Cloud Practitioner.</p>
-</section>
+  <section class="about">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><h3>IT Director, Zenger Group</h3><p>Joined as IT Coordinator and moved up to run IT for the company.</p></li>
+      <li><h3>Energy Team Lead, Tesla</h3><p>Led a technical team: coaching, scheduling and quality.</p></li>
+      <li><h3>Earlier IT roles</h3><p>Help desk, systems and networking in insurance, restaurants, small business and manufacturing.</p></li>
+      <li><h3>Certifications</h3><p>Cisco CCNA, AWS Cloud Practitioner, and CompTIA Security+, Network+, A+ and AI Agent Essentials.</p></li>
+    </ul>
+  </section>
+</div>
 </main>
 
-<footer><div class="wrap"><h2>Talk shop with me</h2><p><a href="https://www.linkedin.com/in/danny-luong-chau-332a352a3">LinkedIn</a><a href="https://github.com/Ichilka">GitHub</a></p></div></footer>
+<footer id="contact"><div class="wrap"><h2>Talk shop with me</h2><p><a href="https://www.linkedin.com/in/danny-luong-chau-332a352a3">LinkedIn</a><a href="https://github.com/Ichilka">GitHub</a></p></div></footer>
 </body>
 </html>
